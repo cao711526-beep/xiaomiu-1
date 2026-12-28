@@ -57,8 +57,8 @@ then checks: recent-order ids/items, author revenue total and status counts
 against independent oracle queries; query-count thresholds above; and the
 presence of the `(status, created_at)` index. It also prints the first
 `EXPLAIN` line for `WHERE status='paid' ORDER BY created_at DESC LIMIT 50`
-— on PostgreSQL an optimized schema shows `Index Scan using order_status_created_idx`,
-the starter shows `Seq Scan on shop_order` (SQLite equivalents: `SEARCH ... USING INDEX` vs `SCAN`).
+— on PostgreSQL an optimized schema uses `order_status_created_idx`
+(Index Scan / Bitmap Index Scan), the starter shows `Seq Scan on shop_order` (SQLite equivalents: `SEARCH ... USING INDEX` vs `SCAN`).
 
 ## Hints (spoiler-light)
 - `select_related` for FK, `prefetch_related` (with a tuned queryset) for reverse FK.
@@ -70,7 +70,8 @@ the starter shows `Seq Scan on shop_order` (SQLite equivalents: `SEARCH ... USIN
 - `starter/` — runnable slow version (the exercise workspace)
 - `solution/` — reference solution (see `SOLUTION_NOTES.md`)
 - `verifier.py` — automated grader (correctness + performance + schema)
-- `EVIDENCE.md` — real captured verifier output for both ends
+- `EVIDENCE.md` — real captured verifier output for both ends (SQLite)
+- `EVIDENCE_POSTGRES.md` — same verification run against real PostgreSQL 16.2
 - `docker-compose.yml` — PostgreSQL 16 for full-stack verification
 
 ## Source & license
